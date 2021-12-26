@@ -58,7 +58,8 @@ void autonomous() {}
 void opcontrol() {
 
 	while (true) {
-			drive();
+			opDrive();
+			tiltControl();
 		pros::delay(20);
 	}
 }
