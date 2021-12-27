@@ -54,9 +54,10 @@
 // using namespace pros::literals;
 using namespace okapi;
 
-
 #include "systems/drive.hpp"
 #include "systems/lifts.hpp"
+#include "autons/skills.hpp"
+#include "systems/sensors.hpp"
 
 
 

@@ -20,3 +20,45 @@ void opDrive(){
     rightXPosition = controller.getAnalog(ControllerAnalog::rightX);
     chassisModel->arcade(leftYPosition,rightXPosition);
 }
+
+//---------------------------------------------------------------------------------------------------- auton code below
+
+double constrainAngle(double angle)
+{
+    return atan2(sin(angle*degreeToRadian),cos(angle*degreeToRadian))*180/pi;
+}
+
+
+
+void gyroTurn(double targetAngle, double kP, double kD, double kI){
+    int targetCounter = 0;
+    double derivative;
+    double currentAngle;
+    double error;
+    double lastError = 0;
+    double constrainedError;
+    double integral=0;
+    double maxError = abs(constrainAngle(targetAngle-gyro.get_heading()));
+
+
+    while (targetCounter < 10){
+        chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+
+        currentAngle = gyro.get_heading();
+        error = targetAngle-currentAngle;
+        constrainedError = constrainAngle(error);
+
+        derivative = constrainAngle(constrainedError-lastError);
+        integral = integral+constrainedError;
+        pros::lcd::print(0,"error:%.5f",constrainedError);
+
+        if(fabs(constrainedError)<0.69){
+            targetCounter++;
+        }
+        else{
+            targetCounter = 0;
+        }
+    }
+    chassisModel->stop();
+}
+

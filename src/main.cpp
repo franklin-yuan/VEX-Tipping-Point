@@ -8,6 +8,11 @@
  */
 void initialize() {
 	pros::lcd::initialize();
+	ChassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+	gyro.reset();
+	while(gyro.is_calibrating()){
+		pros::delay(50);
+	}
 
 }
 
@@ -40,7 +45,10 @@ void competition_initialize() {}
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-void autonomous() {}
+void autonomous() {
+	pros::delay(4000);
+	skills();
+}
 
 /**
  * Runs the operator control code. This function will be started in its own task
@@ -60,6 +68,7 @@ void opcontrol() {
 	while (true) {
 			opDrive();
 			tiltControl();
+			conveyorControl();
 		pros::delay(20);
 	}
 }
