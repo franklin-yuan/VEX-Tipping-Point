@@ -8,7 +8,7 @@
  */
 void initialize() {
 	pros::lcd::initialize();
-	ChassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+	chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
 	gyro.reset();
 	while(gyro.is_calibrating()){
 		pros::delay(50);

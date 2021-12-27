@@ -5,7 +5,7 @@ float rightXPosition;
 
 Controller controller;
 
-auto chassis = ChassisControllerBuilder()
+std::shared_ptr<okapi::OdomChassisController> chassis = ChassisControllerBuilder()
     .withMotors(-1, 2, 3, -4) // Left motor is 1, right motor is 2 (reversed)
     // Green gearset, 4 inch wheel diameter, 11.5 inch wheel track
     .withDimensions(AbstractMotor::gearset::green, {{4.125_in, 15_in}, imev5GreenTPR})
@@ -13,7 +13,7 @@ auto chassis = ChassisControllerBuilder()
     .buildOdometry();
 
 
-auto chassisModel = chassis->getModel();
+std::shared_ptr<okapi::ChassisModel> chassisModel = chassis->getModel();
 
 void opDrive(){
     leftYPosition = controller.getAnalog(ControllerAnalog::leftY);

@@ -1,4 +1,4 @@
 #pragma once
 #include "main.h"
 
-extern pros::Imu gyro(5);
+extern pros::Imu gyro;
