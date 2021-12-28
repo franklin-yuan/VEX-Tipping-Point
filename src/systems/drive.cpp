@@ -41,24 +41,20 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI){
     double maxError = abs(constrainAngle(targetAngle-gyro.get_heading()));
 
 
-    while (targetCounter < 10){
+    while (targetCounter < 20){
         chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
 
         currentAngle = gyro.get_heading();
         error = targetAngle-currentAngle;
         constrainedError = constrainAngle(error);
 
-        derivative = constrainAngle(constrainedError-lastError);
+        derivative = (constrainAngle(constrainedError-lastError));
         integral = integral+constrainedError;
+        chassisModel->rotate(((constrainedError/360)*kP)+((derivative*)*kD)+(integral*kI)/maxError/360);
+        lastError=constrainedError;
         pros::lcd::print(0,"error:%.5f",constrainedError);
-
-        if(fabs(constrainedError)<0.69){
-            targetCounter++;
-        }
-        else{
-            targetCounter = 0;
-        }
+        pros::lcd::print(1,"kD:%.5f",constrainedError*kP);
+        targetCounter = fabs(constrainedError) <= 0.3 ? targetCounter + 1 : 0;
     }
     chassisModel->stop();
 }
-
