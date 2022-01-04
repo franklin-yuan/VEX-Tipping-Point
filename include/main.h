@@ -58,6 +58,7 @@ using namespace okapi;
 #include "systems/lifts.hpp"
 #include "autons/skills.hpp"
 #include "systems/sensors.hpp"
+#include "systems/pneumatics.hpp"
 
 
 

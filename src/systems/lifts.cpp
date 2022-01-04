@@ -1,9 +1,10 @@
 #include "main.h"
 
+Motor tilt(6);
+Motor lift(-8);
+Motor conveyor(-7);
 bool toggle = false;
 bool latch = false;
-Motor tilt(6);
-Motor conveyor(-7);
 
 
 void tiltControl(){
@@ -17,6 +18,20 @@ void tiltControl(){
     }
     else{
         tilt.moveVelocity(0);
+    }
+}
+
+void liftControl(){
+    lift.setBrakeMode(AbstractMotor::brakeMode::hold);
+
+    if(controller.getDigital(ControllerDigital::L1)){
+        lift.moveVelocity(200);
+    }
+    else if(controller.getDigital(ControllerDigital::L2)){
+        lift.moveVelocity(-200);
+    }
+    else{
+        lift.moveVelocity(0);
     }
 }
 

@@ -8,12 +8,11 @@ float rightXPosition;
 
 Controller controller;
 
-std::shared_ptr<okapi::OdomChassisController> chassis = ChassisControllerBuilder()
-    .withMotors(-1, 2, 3, -4) // Left motor is 1, right motor is 2 (reversed)
+std::shared_ptr<okapi::ChassisController> chassis = ChassisControllerBuilder()
+    .withMotors(left,right) // Left motor is 1, right motor is 2 (reversed)
     // Green gearset, 4 inch wheel diameter, 11.5 inch wheel track
     .withDimensions(AbstractMotor::gearset::green, {{4.125_in, 15_in}, imev5GreenTPR})
-    .withOdometry() // Use the same scales as the chassis (above)
-    .buildOdometry();
+    .build();
 
 
 std::shared_ptr<okapi::ChassisModel> chassisModel = chassis->getModel();
@@ -31,8 +30,29 @@ double constrainAngle(double angle)
     return atan2(sin(angle*degreeToRadian),cos(angle*degreeToRadian))*180/pi;
 }
 
+void gyroscopeTurn(double targetAngle, double kP, double kD){
+    chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+    int targetCounter = 0;
+    double error;
+    double lastError;
+    double derivative; // defining variables
+    double mappedError;
 
+    while (targetCounter<5){
+        error = targetAngle-gyro.get_heading(); //target-current
+        mappedError = constrainAngle(error); //error constrained to 180 and -180 degrees
+        derivative = constrainAngle(mappedError-lastError); //gradient of the error
+        chassisModel->rotate(mappedError/360*kP + derivative/360*kD); //commmand to turn robot(speed is between = 0 and 1)
+        lastError = mappedError; //seeting current error to be next error
+        targetCounter = abs(mappedError) <= 1.5 ? targetCounter + 1 : 0; //updates the counter
+        pros::lcd::print(1, "Mapped Error: %.2f", mappedError); //print to screen
+        pros::lcd::print(2, "Current Angle: %.2f", gyro.get_heading());
+        pros::delay(10);
+    }
+    chassisModel->stop();
+}
 
+/*
 void gyroTurn(double targetAngle, double kP, double kD, double kI){
     int targetCounter = 0;
     double derivative;
@@ -42,25 +62,29 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI){
     double constrainedError;
     double integral=0;
     double maxError = abs(constrainAngle(targetAngle-gyro.get_heading()));
+    int counter;
 
 
     while (targetCounter < 20){
+        
         chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
-
         currentAngle = gyro.get_heading();
         error = targetAngle-currentAngle;
         constrainedError = constrainAngle(error);
 
         derivative = (constrainAngle(constrainedError-lastError));
         integral = integral+constrainedError;
-        chassisModel->rotate(((constrainedError/360)*kP)+((derivative)*kD)+(integral*kI)/maxError/360);
+        chassisModel->rotate((constrainedError*kP/360)+((derivative)/360*kD)+(integral*kI)/maxError/360);
         lastError=constrainedError;
         pros::lcd::print(0,"error:%.5f",constrainedError);
         pros::lcd::print(1,"kD:%.5f",constrainedError*kP);
-        targetCounter = fabs(constrainedError) <= 0.3 ? targetCounter + 1 : 0;
+        std::cout << (constrainedError*kP/360)+((derivative)/360*kD)+(integral*kI)/maxError/360 << std::endl;
+        targetCounter = fabs(constrainedError) <= 0.5 ? targetCounter + 1 : 0;
+        pros::delay(10);
     }
     chassisModel->stop();
 }
+*/
 
 void gyroDrive(double targetAngle, double kP1, double kD1, double kI1, double cm, double kP2, double kD2, double kI2){
     double currentAngle;
