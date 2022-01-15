@@ -11,7 +11,7 @@ Controller controller;
 std::shared_ptr<okapi::ChassisController> chassis = ChassisControllerBuilder()
     .withMotors(left,right) // Left motor is 1, right motor is 2 (reversed)
     // Green gearset, 4 inch wheel diameter, 11.5 inch wheel track
-    .withDimensions(AbstractMotor::gearset::green, {{4.125_in, 15_in}, imev5GreenTPR})
+    .withDimensions(AbstractMotor::gearset::green, {{4.125_in, 15_in}, imev5GreenTPR/7*5})
     .build();
 
 
@@ -27,11 +27,10 @@ void opDrive(){
 
 double constrainAngle(double angle)
 {
-    return atan2(sin(angle*degreeToRadian),cos(angle*degreeToRadian))*180/pi;
+    return atan2(sin(angle*PI/180),cos(angle*PI/180))*180/PI;
 }
-
+/*
 void gyroscopeTurn(double targetAngle, double kP, double kD){
-    chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
     int targetCounter = 0;
     double error;
     double lastError;
@@ -42,7 +41,9 @@ void gyroscopeTurn(double targetAngle, double kP, double kD){
         error = targetAngle-gyro.get_heading(); //target-current
         mappedError = constrainAngle(error); //error constrained to 180 and -180 degrees
         derivative = constrainAngle(mappedError-lastError); //gradient of the error
-        chassisModel->rotate(mappedError/360*kP + derivative/360*kD); //commmand to turn robot(speed is between = 0 and 1)
+        left.moveVelocity(mappedError*kP);
+        right.moveVelocity(-(mappedError*kP)); //commmand to turn robot(speed is between = 0 and 1)
+        std::cout << mappedError*kP << std::endl;
         lastError = mappedError; //seeting current error to be next error
         targetCounter = abs(mappedError) <= 1.5 ? targetCounter + 1 : 0; //updates the counter
         pros::lcd::print(1, "Mapped Error: %.2f", mappedError); //print to screen
@@ -51,8 +52,9 @@ void gyroscopeTurn(double targetAngle, double kP, double kD){
     }
     chassisModel->stop();
 }
+*/
 
-/*
+
 void gyroTurn(double targetAngle, double kP, double kD, double kI){
     int targetCounter = 0;
     double derivative;
@@ -62,29 +64,45 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI){
     double constrainedError;
     double integral=0;
     double maxError = abs(constrainAngle(targetAngle-gyro.get_heading()));
+    double acceleration;
+    double output;
+    double max = 143;
+    double min = 10;
+    double lastDerivative;
     int counter;
 
 
-    while (targetCounter < 20){
+    while (targetCounter < 10){
         
         chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
         currentAngle = gyro.get_heading();
         error = targetAngle-currentAngle;
         constrainedError = constrainAngle(error);
-
+        acceleration = derivative - lastDerivative;
+        if(std::abs(derivative) > std::abs(acceleration + lastDerivative) && lastDerivative != 0){
+            derivative = acceleration + lastDerivative;
+        }
         derivative = (constrainAngle(constrainedError-lastError));
         integral = integral+constrainedError;
-        chassisModel->rotate((constrainedError*kP/360)+((derivative)/360*kD)+(integral*kI)/maxError/360);
-        lastError=constrainedError;
+        output = (constrainedError*kP/360)+(derivative/360*kD)+((integral*kI)/maxError/360);
+        chassisModel->rotate(output);
+        lastError=constrainedError;\
+        lastDerivative = derivative;
         pros::lcd::print(0,"error:%.5f",constrainedError);
         pros::lcd::print(1,"kD:%.5f",constrainedError*kP);
         std::cout << (constrainedError*kP/360)+((derivative)/360*kD)+(integral*kI)/maxError/360 << std::endl;
-        targetCounter = fabs(constrainedError) <= 0.5 ? targetCounter + 1 : 0;
+        targetCounter = fabs(constrainedError) <= 1.3 ? targetCounter + 1 : 0;
+        if(output > max){
+            output = max;
+        }
+        else if(output < min){
+            output = min;
+        }
         pros::delay(10);
     }
     chassisModel->stop();
 }
-*/
+
 
 void gyroDrive(double targetAngle, double kP1, double kD1, double kI1, double cm, double kP2, double kD2, double kI2){
     double currentAngle;

@@ -2,7 +2,12 @@
 
 bool toggle1 = false;
 bool latch1 = false;
+bool toggle2 = false;
+bool latch2 = false;
 pros::ADIDigitalOut claw('H');
+pros::ADIDigitalOut wingsL('G',false);
+pros::ADIDigitalOut wingsR('F',true);
+
 
 void clawControl(){
     if(controller.getDigital(ControllerDigital::up)){
@@ -19,5 +24,26 @@ void clawControl(){
     }
     else{
         claw.set_value(false);
+    }
+}
+
+void wingsControl(){
+
+    if(controller.getDigital(ControllerDigital::X)){
+        if(!latch2){
+            toggle2=!toggle2;
+            latch2=true;
+        }
+    }else{
+        latch2=false;
+    }
+
+    if(toggle2){
+        wingsL.set_value(true);
+        wingsR.set_value(false);
+    }
+    else{
+        wingsL.set_value(false);
+        wingsR.set_value(true);
     }
 }

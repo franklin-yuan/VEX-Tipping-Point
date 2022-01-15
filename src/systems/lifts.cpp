@@ -3,6 +3,7 @@
 Motor tilt(6);
 Motor lift(-8);
 Motor conveyor(-7);
+Motor side(9);
 bool toggle = false;
 bool latch = false;
 
@@ -53,6 +54,18 @@ void conveyorControl(){
     }
 }
 
+void sideControl(){
+    side.setBrakeMode(AbstractMotor::brakeMode::hold);
+    if(controller.getDigital(ControllerDigital::left)){
+        side.moveVelocity(100);
+    }
+    else if(controller.getDigital(ControllerDigital::right)){
+        side.moveVelocity(-100);
+    }
+    else{
+        side.moveVelocity(0);
+    }
+}
 /*
 void conveyorControl(){
     if(controller.getDigital(ControllerDigital::A)){

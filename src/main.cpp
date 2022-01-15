@@ -64,15 +64,22 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	gyroscopeTurn(180, 1, 0);
-	/*
-	while (true) {
-	 		opDrive();
-	 		tiltControl();
-	 		conveyorControl();
-	 		liftControl();
-	 		clawControl();
-	 	pros::delay(20);
-	 }
-	 */
+
+	gyroTurn(180,3.9,20,0);
+	//gyroTurn(90,3.5,20,0);
+	//gyroDrive(180,0,0,0,100,-0.5,0,0);	
+	//gyroDrive(180,0,0,0,100,0.5,0,0);
+	
+	// while (true) {
+	//  		opDrive();
+	//  		tiltControl();
+	//  		conveyorControl();
+	//  		liftControl();
+	//  		clawControl();
+	// 		sideControl();
+	// 		wingsControl();
+	//  	pros::delay(20);
+	//  }
+	 
+	 
 }
