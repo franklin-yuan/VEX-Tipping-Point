@@ -1,6 +1,5 @@
 #include "main.h"
 
-//turn 90 optimal kp: kd: ki
 
 
 void skills(){

@@ -7,9 +7,8 @@ Motor side(9);
 bool toggle = false;
 bool latch = false;
 
-
-void tiltControl(){
-    tilt.setBrakeMode(AbstractMotor::brakeMode::hold);
+void setTilt(){
+    
 
     if(controller.getDigital(ControllerDigital::R1)){
         tilt.moveVelocity(200);

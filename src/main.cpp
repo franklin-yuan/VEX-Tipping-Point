@@ -1,5 +1,10 @@
 #include "main.h"
 
+bool taskStarted = false;
+bool debugEnabled = false;
+bool skillsEnabled = false;
+bool testAuton = false;
+
 /**
  * Runs initialization code. This occurs as soon as the program is started.
  *
@@ -32,7 +37,19 @@ void disabled() {}
  * This task will exit when the robot is enabled and autonomous or opcontrol
  * starts.
  */
-void competition_initialize() {}
+void competition_initialize() {
+	if(debugEnabled){
+	pros::lcd::initialize();
+	}else{
+		drawAutonSelector();
+	}
+	pros::lcd::initialize();
+	chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+	gyro.reset();
+	while(gyro.is_calibrating()){
+	pros::delay(50);
+}
+}
 
 /**
  * Runs the user autonomous code. This function will be started in its own task
@@ -46,9 +63,45 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-	pros::delay(4000);
-	skills();
+	tilt.setBrakeMode(AbstractMotor::brakeMode::hold);
+	lift.setBrakeMode(AbstractMotor::brakeMode::hold);
+	conveyor.setBrakeMode(AbstractMotor::brakeMode::brake);
+	side.setBrakeMode(AbstractMotor::brakeMode::hold);
+	tilt.tarePosition();
+	lift.tarePosition();
+	conveyor.tarePosition();
+	side.tarePosition();
+	//pros::delay(4000);
+	if(redAliance){
+
+	}else{
+
+	}
+	uint32_t startTime = pros::millis();
+	if(skillsEnabled){
+		skills();
+	}else if(testAuton){
+		//WHATEVER AUTON TO TEST
+	}else{
+		if(autonEnabled){
+			if(redAliance){
+				if(rightSide){
+					redRight();
+				}else{
+					redLeft();
+				}
+			}else{
+				if(rightSide){
+					blueRight();
+				}else{
+					blueLeft();
+				}
+			}
+		}
+	}
+	pros::lcd::print(0, "Auton Time: %d", pros::millis()-startTime);
 }
+	
 
 /**
  * Runs the operator control code. This function will be started in its own task
@@ -65,10 +118,9 @@ void autonomous() {
  */
 void opcontrol() {
 
-	gyroTurn(180,3.9,20,0);
-	//gyroTurn(90,3.5,20,0);
-	//gyroDrive(180,0,0,0,100,-0.5,0,0);	
-	//gyroDrive(180,0,0,0,100,0.5,0,0);
+	gyroTurn(180,5,20,0.1);
+	//gyroTurn(90,4.5,20,2);
+	gyroDrive(180,0.5,150,0.2,0.1);
 	
 	// while (true) {
 	//  		opDrive();

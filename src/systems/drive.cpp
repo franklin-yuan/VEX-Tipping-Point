@@ -29,31 +29,6 @@ double constrainAngle(double angle)
 {
     return atan2(sin(angle*PI/180),cos(angle*PI/180))*180/PI;
 }
-/*
-void gyroscopeTurn(double targetAngle, double kP, double kD){
-    int targetCounter = 0;
-    double error;
-    double lastError;
-    double derivative; // defining variables
-    double mappedError;
-
-    while (targetCounter<5){
-        error = targetAngle-gyro.get_heading(); //target-current
-        mappedError = constrainAngle(error); //error constrained to 180 and -180 degrees
-        derivative = constrainAngle(mappedError-lastError); //gradient of the error
-        left.moveVelocity(mappedError*kP);
-        right.moveVelocity(-(mappedError*kP)); //commmand to turn robot(speed is between = 0 and 1)
-        std::cout << mappedError*kP << std::endl;
-        lastError = mappedError; //seeting current error to be next error
-        targetCounter = abs(mappedError) <= 1.5 ? targetCounter + 1 : 0; //updates the counter
-        pros::lcd::print(1, "Mapped Error: %.2f", mappedError); //print to screen
-        pros::lcd::print(2, "Current Angle: %.2f", gyro.get_heading());
-        pros::delay(10);
-    }
-    chassisModel->stop();
-}
-*/
-
 
 void gyroTurn(double targetAngle, double kP, double kD, double kI){
     int targetCounter = 0;
@@ -104,29 +79,27 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI){
 }
 
 
-void gyroDrive(double targetAngle, double kP1, double kD1, double kI1, double cm, double kP2, double kD2, double kI2){
-    double currentAngle;
-    double currentDistance;
-    double maxError = targetAngle - gyro.get_heading();
 
-    double error = 0;
-    double constrainedError = constrainAngle(error);
+void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2){
+    
+    double currentDistance;
+
+    double error;
+    double constrainedError;
     double distanceError = 0;
 
-    double derivative = 0;
+    double lastDerivativeDistance = 0;
     double derivativeDistance = 0;
     
-    double lastError = 0;
     double lastErrorDistance = 0;
-
-    double integral = 0;
-    double integralDistance = 0;
 
     int targetCounter = 0;
     double cmConversion = cm/0.05120272425;
 
-    double leftVelocity;
-    double rightVelocity;
+    double accelerationDistance;
+
+    double maxDistance = 143;
+    double minDistance = 20;
 
     double gyroSpeed;
     double driveSpeed;
@@ -135,27 +108,32 @@ void gyroDrive(double targetAngle, double kP1, double kD1, double kI1, double cm
     right.tarePosition();
 
     while (targetCounter<10){
+
+        error = targetAngle - gyro.get_heading();
+        constrainedError = constrainAngle(error);
         currentDistance =
-        (abs(left.getPosition()) + (abs(right.getPosition()))/2);
+        (fabs(left.getPosition()) + (fabs(right.getPosition()))/2);
 
-        currentAngle = gyro.get_heading();
-
+        accelerationDistance = derivativeDistance - lastDerivativeDistance;
         distanceError = cmConversion - currentDistance;
-        derivativeDistance = distanceError - lastErrorDistance;
-        integralDistance = integralDistance + distanceError;
-
-        driveSpeed = (distanceError* kP2) + (derivativeDistance * kD2) + (integralDistance * kI2*cmConversion);
+        if(abs(derivativeDistance) > abs(accelerationDistance + lastDerivativeDistance) && lastDerivativeDistance != 0){
+            derivativeDistance = accelerationDistance + lastDerivativeDistance;
+        }else{
+            derivativeDistance = distanceError - lastErrorDistance;
+        }
+        
+        driveSpeed = (distanceError* kP2) + (derivativeDistance * kD2);
+        driveSpeed = driveSpeed > maxDistance ? maxDistance : driveSpeed < minDistance ? minDistance : driveSpeed;
         lastErrorDistance = distanceError;
+        lastDerivativeDistance = derivativeDistance;    
+        gyroSpeed = (constrainedError*kP1);
 
-        integral = integral + constrainedError;
-        derivative = constrainAngle(constrainedError-lastError);
-        error = targetAngle - currentAngle;
-        gyroSpeed = (constrainedError*kP1)+(derivative*kD1)+(integral+kI1/maxError);
-        lastError = constrainedError;
 
-        left.moveVelocity(driveSpeed - gyroSpeed);
-        right.moveVelocity(driveSpeed + gyroSpeed);
+        left.moveVelocity(driveSpeed + gyroSpeed);
+        right.moveVelocity(driveSpeed - gyroSpeed);
         targetCounter = abs(distanceError) < 69 ? targetCounter + 1 : 0;
+
+        std::cout << gyroSpeed <<std::endl;
     }
     chassisModel->stop();
 }

@@ -40,6 +40,7 @@
  * You should add more #includes here
  */
 #include "okapi/api.hpp"
+#include "pros/apix.h"
 //#include "pros/api_legacy.h"
 
 /**
@@ -59,6 +60,10 @@ using namespace okapi;
 #include "autons/skills.hpp"
 #include "systems/sensors.hpp"
 #include "systems/pneumatics.hpp"
+#include "autons/redautons.hpp"
+#include "autons/blueautons.hpp"
+#include "autons/autonselector.hpp"
+
 
 
 
