@@ -3,3 +3,4 @@
 
 extern void redRight();
 extern void redLeft();
+extern void redCurves();

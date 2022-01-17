@@ -1,13 +1,15 @@
 #include "main.h"
 
-void blueLeft(){
+void blueCurves(){
 
 }
 
+void blueLeft(){
+	chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+}
+
 void blueRight(){
-
-
-
+	chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
 }
 
 

@@ -6,10 +6,11 @@ extern Controller controller;
 //extern double constrainAngle(double angle);
 extern void gyroTurn(double targetAngle, double kP, double kD, double kI);
 //extern void gyroscopeTurn(double targetAngle, double kP, double kD);
-extern void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2);
+extern void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2, double maxDistance);
 
 //extern okapi::MotorGroup left;
 //extern okapi::MotorGroup right;
 
 extern std::shared_ptr<okapi::ChassisModel> chassisModel;
 extern std::shared_ptr<okapi::ChassisController> chassis;
+extern std::shared_ptr<okapi::AsyncMotionProfileController> profileController;

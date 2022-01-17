@@ -3,3 +3,4 @@
 
 extern void blueLeft();
 extern void blueRight();
+extern void blueCurves();

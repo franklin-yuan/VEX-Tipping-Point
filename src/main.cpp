@@ -3,7 +3,7 @@
 bool taskStarted = false;
 bool debugEnabled = false;
 bool skillsEnabled = false;
-bool testAuton = false;
+bool testAuton = true;
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -38,13 +38,15 @@ void disabled() {}
  * starts.
  */
 void competition_initialize() {
+	redCurves();
+	blueCurves();
+	chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
 	if(debugEnabled){
 	pros::lcd::initialize();
 	}else{
 		drawAutonSelector();
 	}
 	pros::lcd::initialize();
-	chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
 	gyro.reset();
 	while(gyro.is_calibrating()){
 	pros::delay(50);
@@ -82,6 +84,7 @@ void autonomous() {
 		skills();
 	}else if(testAuton){
 		//WHATEVER AUTON TO TEST
+		redLeft();
 	}else{
 		if(autonEnabled){
 			if(redAliance){
@@ -120,7 +123,7 @@ void opcontrol() {
 
 	gyroTurn(180,5,20,0.1);
 	//gyroTurn(90,4.5,20,2);
-	gyroDrive(180,0.5,150,0.2,0.1);
+	gyroDrive(180,0.5,150,0.2,0.1,143);
 	
 	// while (true) {
 	//  		opDrive();

@@ -15,6 +15,15 @@ std::shared_ptr<okapi::ChassisController> chassis = ChassisControllerBuilder()
     .build();
 
 
+std::shared_ptr<okapi::AsyncMotionProfileController> profileController = AsyncMotionProfileControllerBuilder()
+    .withLimits({
+        1.5, //max velocity metres per second
+        2.0, //max acceleration metres per second squared
+        10.0 //max jerk metres per second cubed
+    })
+    .withOutput(chassis)
+    .buildMotionProfileController();
+
 std::shared_ptr<okapi::ChassisModel> chassisModel = chassis->getModel();
 
 void opDrive(){
@@ -80,7 +89,7 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI){
 
 
 
-void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2){
+void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2, double maxDistance){
     
     double currentDistance;
 
@@ -98,7 +107,6 @@ void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2
 
     double accelerationDistance;
 
-    double maxDistance = 143;
     double minDistance = 20;
 
     double gyroSpeed;
