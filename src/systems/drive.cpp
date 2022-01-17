@@ -89,7 +89,7 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI){
 
 
 
-void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2, double maxDistance){
+void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2, double maxDistance, double minDistance, bool backwards){
     
     double currentDistance;
 
@@ -106,8 +106,6 @@ void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2
     double cmConversion = cm/0.05120272425;
 
     double accelerationDistance;
-
-    double minDistance = 20;
 
     double gyroSpeed;
     double driveSpeed;
@@ -131,8 +129,15 @@ void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2
         }
         
         driveSpeed = (distanceError* kP2) + (derivativeDistance * kD2);
+                if(backwards == true){
+            driveSpeed = -(driveSpeed);
+        }
+        else if(backwards == false){
+            driveSpeed = fabs(driveSpeed);
+        }
         driveSpeed = driveSpeed > maxDistance ? maxDistance : driveSpeed < minDistance ? minDistance : driveSpeed;
         lastErrorDistance = distanceError;
+    
         lastDerivativeDistance = derivativeDistance;    
         gyroSpeed = (constrainedError*kP1);
 

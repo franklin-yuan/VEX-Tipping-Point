@@ -6,6 +6,7 @@ extern void conveyorControl();
 extern void liftControl();
 extern void sideControl();
 extern void setTilt(int state);
+extern void setLift(int state);
 extern Motor tilt;
 extern Motor lift;
 extern Motor conveyor;

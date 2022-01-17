@@ -4,20 +4,19 @@ bool toggle1 = false;
 bool latch1 = false;
 bool toggle2 = false;
 bool latch2 = false;
-pros::ADIDigitalOut claw('H');
+pros::ADIDigitalOut claw('H',true);
 pros::ADIDigitalOut wingsL('G',false);
 pros::ADIDigitalOut wingsR('F',true);
 
 void setWings(bool state){
-    state == true? wingsL.set_value(true) ,wingsR.set_value(false) : wingsL.set_value(false), wingsR.set_value(true);
-    // if(state == true){
-    //     wingsL.set_value(true);
-    //     wingsR.set_value(false);
-    // }
-    // else{
-    //     wingsL.set_value(false);
-    //     wingsR.set_value(true);
-    // }
+    if(state == true){
+        wingsL.set_value(true);
+        wingsR.set_value(false);
+    }
+    else{
+        wingsL.set_value(false);
+        wingsR.set_value(true);
+    }
 }
 
 void setClaw(bool state){

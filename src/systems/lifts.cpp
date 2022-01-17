@@ -1,7 +1,7 @@
 #include "main.h"
 
 Motor tilt(6, false, AbstractMotor::gearset::red, AbstractMotor::encoderUnits::counts);
-Motor lift(-8, false, AbstractMotor::gearset::red, AbstractMotor::encoderUnits::counts);
+Motor lift(10, true, AbstractMotor::gearset::red, AbstractMotor::encoderUnits::counts);
 Motor conveyor(-7);
 Motor side(9, false, AbstractMotor::gearset::red, AbstractMotor::encoderUnits::counts);
 bool toggle = false;
@@ -24,11 +24,26 @@ void setTilt(int state){
     else if(state == 3){
         tilt.moveAbsolute(-1069,50);
     }
-    
+
     else{
         
     }
 }
+
+void setLift(int state){
+    if(state == 1){
+        lift.moveAbsolute(4015,100);
+    }
+    else if(state == 2){
+        lift.moveAbsolute(1,100);
+    }
+    else{
+
+    }
+
+}
+
+
 
 
 

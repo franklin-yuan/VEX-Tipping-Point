@@ -6,7 +6,7 @@ extern Controller controller;
 //extern double constrainAngle(double angle);
 extern void gyroTurn(double targetAngle, double kP, double kD, double kI);
 //extern void gyroscopeTurn(double targetAngle, double kP, double kD);
-extern void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2, double maxDistance);
+extern void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2, double maxDistance, double minDistance, bool backwards);
 
 //extern okapi::MotorGroup left;
 //extern okapi::MotorGroup right;

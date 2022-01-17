@@ -121,20 +121,24 @@ void autonomous() {
  */
 void opcontrol() {
 
-	gyroTurn(180,5,20,0.1);
-	//gyroTurn(90,4.5,20,2);
-	gyroDrive(180,0.5,150,0.2,0.1,143);
+	// gyroTurn(180,5,20,0.1);
+	// //gyroTurn(90,4.5,20,2);
+	// gyroDrive(180,0.5,150,0.2,0.1,143);
 	
-	// while (true) {
-	//  		opDrive();
-	//  		tiltControl();
-	//  		conveyorControl();
-	//  		liftControl();
-	//  		clawControl();
-	// 		sideControl();
-	// 		wingsControl();
-	//  	pros::delay(20);
-	//  }
+	while (true) {
+		tilt.setBrakeMode(AbstractMotor::brakeMode::hold);
+		lift.setBrakeMode(AbstractMotor::brakeMode::hold);
+		conveyor.setBrakeMode(AbstractMotor::brakeMode::brake);
+		side.setBrakeMode(AbstractMotor::brakeMode::hold);
+	 		opDrive();
+	 		tiltControl();
+	 		conveyorControl();
+	 		liftControl();
+	 		clawControl();
+			sideControl();
+			wingsControl();
+	 	pros::delay(20);
+	 }
 	 
 	 
 }
