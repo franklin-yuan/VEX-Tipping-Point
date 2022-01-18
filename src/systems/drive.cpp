@@ -39,7 +39,7 @@ double constrainAngle(double angle)
     return atan2(sin(angle*PI/180),cos(angle*PI/180))*180/PI;
 }
 
-void gyroTurn(double targetAngle, double kP, double kD, double kI){
+void gyroTurn(double targetAngle, double kP, double kD, double kI, double max, double min){
     int targetCounter = 0;
     double derivative;
     double currentAngle;
@@ -50,13 +50,11 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI){
     double maxError = abs(constrainAngle(targetAngle-gyro.get_heading()));
     double acceleration;
     double output;
-    double max = 143;
-    double min = 10;
     double lastDerivative;
     int counter;
 
 
-    while (targetCounter < 10){
+    while (targetCounter < 5){
         
         chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
         currentAngle = gyro.get_heading();
@@ -68,6 +66,15 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI){
         }
         derivative = (constrainAngle(constrainedError-lastError));
         integral = integral+constrainedError;
+                if(output > max){
+            output = max;
+        }
+        else if(output < min){
+            output = min;
+        }
+        pros::delay(10);
+        
+
         output = (constrainedError*kP/360)+(derivative/360*kD)+((integral*kI)/maxError/360);
         chassisModel->rotate(output);
         lastError=constrainedError;\
@@ -75,7 +82,7 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI){
         pros::lcd::print(0,"error:%.5f",constrainedError);
         pros::lcd::print(1,"kD:%.5f",constrainedError*kP);
         std::cout << (constrainedError*kP/360)+((derivative)/360*kD)+(integral*kI)/maxError/360 << std::endl;
-        targetCounter = fabs(constrainedError) <= 1.3 ? targetCounter + 1 : 0;
+        targetCounter = fabs(constrainedError) <= 3 ? targetCounter + 1 : 0;
         if(output > max){
             output = max;
         }

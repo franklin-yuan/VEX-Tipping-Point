@@ -43,6 +43,14 @@ void setLift(int state){
 
 }
 
+void setConveyor(int state){
+    if(state == 1){
+        conveyor.moveVelocity(200);
+    }
+    else if(state == 2){
+        conveyor.moveVelocity(0);
+    }
+}
 
 
 
