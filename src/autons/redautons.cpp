@@ -5,7 +5,7 @@ void redCurves(){
 }
 
 
-void redLeft(){
+void redRight(){
 
     chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
     gyroDrive(0,1,130,1,10,200,20,false);
@@ -17,7 +17,7 @@ void redLeft(){
     gyroDrive(25,1,80,1,10,-20,-143,true); 
     setWings(true);
     pros::delay(200);
-    gyroDrive(25,1,20,1,10,-20,-143,true);
+    gyroDrive(25,1,20,1,10,-20,-14,true);
     setWings(false);
     gyroDrive(25,1,15,1,10,143,20,false);
     setTilt(3);
@@ -38,7 +38,7 @@ void redLeft(){
     chassis->stop();
 }
 
-void redRight(){
+void redLeft(){
     chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
     setClaw(false);
     gyroDrive(20,3.5,180,1,10,200,20,false);
