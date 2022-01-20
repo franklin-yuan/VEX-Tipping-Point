@@ -1,42 +1,86 @@
 #include "main.h"
 
 void redCurves(){
-    profileController->generatePath({{0_cm, 0_cm, 0_deg},{12_cm, 30_cm, 0_deg}},"right");
+    profileController->generatePath({{0_cm, 0_cm, 0_deg},{12_cm, 50_cm, 0_deg}},"left");
 }
 
 
 void redLeft(){
 
     chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
-    gyroDrive(0,1,140,1,10,200,20,false);
+    gyroDrive(0,1,130,1,10,200,20,false);
     gyroTurn(25,5,28,0.1,143,5);
     setWings(true);
     pros::delay(100);
-    gyroDrive(14,1,24,1,10,200,20,false);
+    gyroDrive(25,1,40,1,10,200,20,false);
     setWings(false);
-    gyroDrive(18,1,80,1,10,-20,-143,true); 
+    gyroDrive(25,1,80,1,10,-20,-143,true); 
     setWings(true);
-    pros::delay(100);
-    gyroDrive(18,-1,10,1,10,-20,-143,true);
+    pros::delay(200);
+    gyroDrive(25,1,20,1,10,-20,-143,true);
     setWings(false);
-    gyroDrive(18,-1,15,1,10,143,20,false);
+    gyroDrive(25,1,15,1,10,143,20,false);
     setTilt(3);
-    gyroTurn(-75,4.5,10,1,-10,-145);
-    gyroDrive(-50,1,125,1,10,-20,-100,true);
+    gyroTurn(-85,4.35,10,1,-5,-145);
+    gyroDrive(-85,1,120,1,10,-20,-100,true);
     pros::delay(200);
     setWings(false);
     setTilt(2);
-    gyroTurn(30,4.5,10,1,143,10);
-    gyroDrive(-40,1,70,1,10,-20,-100,true);
+    gyroTurn(30,4,10,1,143,5);
+    gyroDrive(-40,0.7,90,1,10,-20,-100,true);
     setLift(1);
     gyroTurn(-60,4,10,1,145,5);
     setConveyor(1);
     pros::delay(1000);
-    gyroDrive(-60,-1,30,1,10,100,20,false);
+    gyroDrive(-60,1,40,1,10,50,20,false);
+    gyroDrive(-60,1,40,1,10,-20,-50,true);
 
     chassis->stop();
 }
 
 void redRight(){
     chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+    setClaw(false);
+    gyroDrive(20,3.5,180,1,10,200,20,false);
+    setClaw(true);
+    pros::delay(100);
+    gyroDrive(0,3,100,1,10,-20,-200,true);
+    setClaw(false);
+    gyroDrive(-30,5,90,1,20,-20,-200,true);
+    setTilt(3);
+    gyroTurn(-80,4.5,10,1,145,10);
+    setLift(1);
+    gyroDrive(-80,3,87,1,10,-20,-100,true);
+    pros::delay(100);
+    setTilt(2);
+    pros::delay(100);
+    gyroDrive(-80,1,20,1,10,100,20,false);
+    gyroTurn(125,4,10,1,100,7);
+    setConveyor(1);
+    delay(500);
+    gyroDrive(125,3,60,1,10,-20,-50,true);
+    gyroDrive(125,3,60,1,10,50,20,false);
+    pros::delay(500);
+    gyroDrive(125,3,60,1,10,-20,-50,true);
+    gyroDrive(125,3,60,1,10,50,20,false);
+    pros::delay(500);
+    // gyroDrive(-90,3,50,1,10,-20,-100,true);
+    // setTilt(2);
+    // pros::delay(100);
+    // gyroDrive(-90,1,50,1,10,200,20,false);
+    // setTilt(1);
+    // gyroTurn(-45,3.5,10,1,143,5);
+    // gyroDrive(-45,1,30,1,10,-20,-100,true);
+    // setTilt(2);
+    // gyroTurn(-90,4.5,10,1,143,10);
+    // setConveyor(1);
+    // gyroDrive(-90,1,40,1,10,100,20,false);
+    // gyroDrive(-90,1,40,1,10,-20,-100,true);
+    // pros::delay(200);
+    // gyroDrive(-90,1,40,1,10,100,20,false);
+    // gyroDrive(-90,1,40,1,10,-20,-100,true);
+    // pros::delay(200);
+    // gyroDrive(-90,1,40,1,10,100,20,false);
+    // gyroDrive(-90,1,40,1,10,-20,-100,true);
 }
+
