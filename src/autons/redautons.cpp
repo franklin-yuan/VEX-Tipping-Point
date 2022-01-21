@@ -57,7 +57,7 @@ void redLeft(){
     gyroDrive(-80,1,20,1,10,100,20,false);
     gyroTurn(125,4,10,1,100,7);
     setConveyor(1);
-    delay(500);
+    pros::delay(500);
     gyroDrive(125,3,60,1,10,-20,-50,true);
     gyroDrive(125,3,60,1,10,50,20,false);
     pros::delay(500);
