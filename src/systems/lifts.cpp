@@ -55,7 +55,7 @@ void setConveyor(int state){
         check = encoders - lastEncoders;
         check = abs(check);
         std::cout << check <<std::endl;
-        if(abs((encoders - lastEncoders)) <= 1){
+        if(abs((check)) <= 1){
         conveyor.moveVelocity(-200);
         pros::delay(1000);
         conveyor.moveVelocity(0);
@@ -64,7 +64,6 @@ void setConveyor(int state){
         pros::delay(500);
         conveyor.tarePosition();
         encoders = 0;
-        conveyor.tarePosition();
         }
         else{
         conveyor.moveVelocity(200);
