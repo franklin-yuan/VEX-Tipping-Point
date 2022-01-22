@@ -1,5 +1,4 @@
 #include "main.h"
-
 bool taskStarted = false;
 bool debugEnabled = false;
 bool skillsEnabled = true;
@@ -81,7 +80,8 @@ void autonomous() {
 	}
 	uint32_t startTime = pros::millis();
 	if(skillsEnabled){
-		skills();
+		//skills();
+		setConveyor(1);
 	}else if(testAuton){
 		//WHATEVER AUTON TO TEST
 		redLeft();

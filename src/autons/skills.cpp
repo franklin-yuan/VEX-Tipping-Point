@@ -43,7 +43,7 @@ void skills(){
     setTilt(3);
     gyroDrive(-100,3,50,1,1,143,20,false);
     setTilt(1);
-    gyroDrive(-140,2.9,260,0.5,100,20,false);
+    gyroDrive(-140,2.9,260,0.5,1,100,20,false);
     gyroTurn(-90,2.7,1,2,143,8,4000);
     gyroDrive(-90,2.9,80,1,1,143,20,false,3000);
     gyroDrive(-90,3,30,1,1,-20,-143,true,4000);
@@ -60,4 +60,8 @@ void skills(){
     setLift(2);
     setConveyor(2);
     gyroTurn(90,3,1,1,143,7,5000);
+    gyroDrive(90,3,100,1,10,143,20,false,2000);
+    pros::delay(200);
+    setClaw(true);
+
 }

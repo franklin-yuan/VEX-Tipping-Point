@@ -1,5 +1,4 @@
 #include "main.h"
-
 Motor tilt(6, false, AbstractMotor::gearset::red, AbstractMotor::encoderUnits::counts);
 Motor lift(10, true, AbstractMotor::gearset::red, AbstractMotor::encoderUnits::counts);
 Motor conveyor(-7);
@@ -47,19 +46,38 @@ void setLift(int state){
 }
 
 void setConveyor(int state){
+    int encoders; //antijam
+    int lastEncoders;
+    int check;
     if(state == 1){
+        while(state == 1){
+        encoders = abs(conveyor.getPosition());
+        check = encoders - lastEncoders;
+        check = abs(check);
+        std::cout << check <<std::endl;
+        if(abs((encoders - lastEncoders)) <= 1){
+        conveyor.moveVelocity(-200);
+        pros::delay(1000);
+        conveyor.moveVelocity(0);
+        pros::delay(500);
         conveyor.moveVelocity(200);
+        pros::delay(500);
+        conveyor.tarePosition();
+        encoders = 0;
+        conveyor.tarePosition();
+        }
+        else{
+        conveyor.moveVelocity(200);
+        }
+        encoders == lastEncoders;
+        pros::delay(10);
     }
+        }
     else if(state == 2){
         conveyor.moveVelocity(0);
     }
-    else if(conveyor.getCurrentDraw() > 10){
-        conveyor.moveVelocity(200);
-        pros::delay(500);
-        conveyor.moveVelocity(200);
-        pros::delay(500);
-    }
 }
+
 
 
 
