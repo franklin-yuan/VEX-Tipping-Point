@@ -59,7 +59,8 @@ double constrainAngle(double angle)
     return atan2(sin(angle*PI/180),cos(angle*PI/180))*180/PI;
 }
 
-void gyroTurn(double targetAngle, double kP, double kD, double kI, double max, double min){
+void gyroTurn(double targetAngle, double kP, double kD, double kI, double max, double min, int timeout = 0){
+	uint32_t startTime = pros::millis();
     int targetCounter = 0;
     double derivative;
     double currentAngle;
@@ -75,10 +76,13 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI, double max, d
 
 
     while (targetCounter < 5){
-        
+        if((pros::millis()-startTime > timeout) && timeout != 0){
+            chassisModel->stop();
+            break;
+        }
         chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
         currentAngle = gyro.get_heading();
-        error = targetAngle-currentAngle;
+        error = targetAngle-currentAngle; 
         constrainedError = constrainAngle(error);
         acceleration = derivative - lastDerivative;
         if(std::abs(derivative) > std::abs(acceleration + lastDerivative) && lastDerivative != 0){
@@ -97,7 +101,7 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI, double max, d
 
         output = (constrainedError*kP/360)+(derivative/360*kD)+((integral*kI)/maxError/360);
         chassisModel->rotate(output);
-        lastError=constrainedError;\
+        lastError=constrainedError;
         lastDerivative = derivative;
         pros::lcd::print(0,"error:%.5f",constrainedError);
         pros::lcd::print(1,"kD:%.5f",constrainedError*kP);
@@ -116,8 +120,8 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI, double max, d
 
 
 
-void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2, double maxDistance, double minDistance, bool backwards){
-    
+void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2, double maxDistance, double minDistance, bool backwards, int timeout = 0){
+	uint32_t startTime = pros::millis();
     double currentDistance;
 
     double error;
@@ -141,7 +145,10 @@ void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2
     right.tarePosition();
 
     while (targetCounter<10){
-
+        if((pros::millis()-startTime > timeout) && timeout != 0){
+            chassisModel->stop();
+            break;
+        }
         error = targetAngle - gyro.get_heading();
         constrainedError = constrainAngle(error);
         currentDistance =

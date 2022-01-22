@@ -2,8 +2,8 @@
 
 bool taskStarted = false;
 bool debugEnabled = false;
-bool skillsEnabled = false;
-bool testAuton = true;
+bool skillsEnabled = true;
+bool testAuton = false;
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
