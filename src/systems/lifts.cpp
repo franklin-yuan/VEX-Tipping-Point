@@ -22,7 +22,7 @@ void setTilt(int state){
     }
 
     else if(state == 3){
-        tilt.moveAbsolute(-1069,50);
+        tilt.moveAbsolute(-1080,50);
     }
 
     else{
@@ -53,7 +53,7 @@ void setConveyor(int state){
     else if(state == 2){
         conveyor.moveVelocity(0);
     }
-    else if(conveyor.getVoltage() > 10){
+    else if(conveyor.getCurrentDraw() > 10){
         conveyor.moveVelocity(200);
         pros::delay(500);
         conveyor.moveVelocity(200);
@@ -74,11 +74,8 @@ void tiltControl(){
     else if(controller.getDigital(ControllerDigital::R2)){
         tilt.moveVelocity(-50);
     }
-    else if(controller.getDigital(ControllerDigital::up)){
-        tilt.moveAbsolute(-637,50);
-    }
     else if(controller.getDigital(ControllerDigital::down)){
-        tilt.moveAbsolute(-1069,50);
+        tilt.moveAbsolute(-637,50);
     }
     else{
         tilt.moveVelocity(0);

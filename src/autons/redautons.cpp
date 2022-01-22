@@ -50,7 +50,7 @@ void redLeft(){
     setTilt(3);
     gyroTurn(-80,4.5,10,1,145,10);
     setLift(1);
-    gyroDrive(-80,3,87,1,10,-20,-100,true);
+    gyroDrive(-80,3,80,1,10,-20,-100,true);
     pros::delay(100);
     setTilt(2);
     pros::delay(100);

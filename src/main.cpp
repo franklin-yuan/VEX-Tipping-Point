@@ -84,7 +84,7 @@ void autonomous() {
 		skills();
 	}else if(testAuton){
 		//WHATEVER AUTON TO TEST
-		skills();
+		redLeft();
 	}else{
 		if(autonEnabled){
 			if(redAliance){

@@ -6,6 +6,9 @@ okapi::MotorGroup right({ 2, 3});
 float leftYPosition;
 float rightXPosition;
 
+bool toggle3 = false;
+bool latch3 = false;
+
 Controller controller;
 
 std::shared_ptr<okapi::ChassisController> chassis = ChassisControllerBuilder()
@@ -29,6 +32,23 @@ std::shared_ptr<okapi::ChassisModel> chassisModel = chassis->getModel();
 void opDrive(){
     leftYPosition = controller.getAnalog(ControllerAnalog::leftY);
     rightXPosition = controller.getAnalog(ControllerAnalog::rightX);
+    if(controller.getDigital(ControllerDigital::B)){
+        if(!latch3){
+            toggle3=!toggle3;
+            latch3=true;
+        }
+    }
+    else{
+        latch3=false;
+    }
+    if(toggle3){
+        leftYPosition = -leftYPosition;
+        controller.rumble(".   ");
+    }
+    else{
+        leftYPosition = leftYPosition;
+        rightXPosition = rightXPosition;
+    }
     chassisModel->arcade(leftYPosition,rightXPosition);
 }
 
@@ -82,7 +102,7 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI, double max, d
         pros::lcd::print(0,"error:%.5f",constrainedError);
         pros::lcd::print(1,"kD:%.5f",constrainedError*kP);
         std::cout << (constrainedError*kP/360)+((derivative)/360*kD)+(integral*kI)/maxError/360 << std::endl;
-        targetCounter = fabs(constrainedError) <= 2 ? targetCounter + 1 : 0;
+        targetCounter = fabs(constrainedError) <= 2.5 ? targetCounter + 1 : 0;
         if(output > max){
             output = max;
         }
