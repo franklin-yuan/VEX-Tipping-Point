@@ -49,13 +49,15 @@ void setConveyor(int state){
     int encoders; //antijam
     int lastEncoders;
     int check;
+    int targetCounter;
     if(state == 1){
         while(state == 1){
         encoders = abs(conveyor.getPosition());
         check = encoders - lastEncoders;
         check = abs(check);
         std::cout << check <<std::endl;
-        if(abs((check)) <= 10){
+        targetCounter = abs(check) < 5 ? targetCounter + 1 : 0;
+        if(abs((targetCounter)) >= 5){
         conveyor.moveVelocity(-200);
         pros::delay(1000);
         conveyor.moveVelocity(0);
