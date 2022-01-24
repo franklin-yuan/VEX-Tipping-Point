@@ -73,15 +73,10 @@ void autonomous() {
 	conveyor.tarePosition();
 	side.tarePosition();
 	//pros::delay(4000);
-	if(redAliance){
-
-	}else{
-
-	}
 	uint32_t startTime = pros::millis();
 	if(skillsEnabled){
-		//skills();
-		setConveyor(1);
+		skills();
+
 	}else if(testAuton){
 		//WHATEVER AUTON TO TEST
 		redLeft();
@@ -120,7 +115,6 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-
 	// gyroTurn(180,5,20,0.1);
 	// //gyroTurn(90,4.5,20,2);
 	// gyroDrive(180,0.5,150,0.2,0.1,143);

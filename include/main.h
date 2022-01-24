@@ -60,6 +60,7 @@ using namespace okapi;
 #include "autons/skills.hpp"
 #include "systems/sensors.hpp"
 #include "systems/pneumatics.hpp"
+#include "systems/ringState.hpp"
 #include "autons/redautons.hpp"
 #include "autons/blueautons.hpp"
 #include "autons/autonselector.hpp"

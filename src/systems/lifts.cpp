@@ -1,4 +1,5 @@
 #include "main.h"
+extern ringStateMachine ringState;
 Motor tilt(6, false, AbstractMotor::gearset::red, AbstractMotor::encoderUnits::counts);
 Motor lift(10, true, AbstractMotor::gearset::red, AbstractMotor::encoderUnits::counts);
 Motor conveyor(-7);
@@ -6,6 +7,9 @@ Motor side(9, false, AbstractMotor::gearset::red, AbstractMotor::encoderUnits::c
 bool toggle = false;
 bool latch = false;
 
+//pros::Task conveyorTask (pros::task_fn_t setConveyor, void* parameters = "state", std::uint32_t prio = TASK_PRIORITY_DEFAULT, std::uint16_t stack_depth = TASK_STACK_DEPTH_DEFAULT, const char* name = "conveyor" );
+
+//^^ attempt at creating a task
 void setTilt(int state){
     //1 for fully up -10 degrees
     //2 for up for goal
@@ -46,39 +50,45 @@ void setLift(int state){
 }
 
 void setConveyor(int state){
-    int encoders; //antijam
-    int lastEncoders;
-    int check;
-    int targetCounter;
     if(state == 1){
-        while(state == 1){
-        encoders = abs(conveyor.getPosition());
-        check = encoders - lastEncoders;
-        check = abs(check);
-        std::cout << check <<std::endl;
-        targetCounter = abs(check) < 5 ? targetCounter + 1 : 0;
-        if(abs((targetCounter)) >= 5){
-        conveyor.moveVelocity(-200);
-        pros::delay(1000);
-        conveyor.moveVelocity(0);
-        pros::delay(500);
         conveyor.moveVelocity(200);
-        pros::delay(500);
-        conveyor.tarePosition();
-        encoders = 0;
-        }
-        else{
-        conveyor.moveVelocity(200);
-        }
-        encoders == lastEncoders;
-        conveyor.tarePosition();
-        pros::delay(10);
     }
-        }
     else if(state == 2){
         conveyor.moveVelocity(0);
     }
 }
+// void setConveyor(int state){
+//     int encoders; //antijam
+//     int lastEncoders;
+//     int check;
+//     int targetCounter;
+//     if(state == 1){
+//         // while(state == 1){
+//         // encoders = abs(conveyor.getPosition());
+//         // check = encoders - lastEncoders;
+//         // check = abs(check);
+//         // std::cout << check <<std::endl;
+//         // targetCounter = abs(check) < 10 ? targetCounter + 1 : 0;
+//         // if(abs((targetCounter)) >= 10){
+//         // conveyor.moveVelocity(-200);
+//         // conveyor.tarePosition();
+//         // encoders = 0;
+//         // }
+//         // else{
+//         // conveyor.moveVelocity(200);
+//         // }
+//         // encoders == lastEncoders;
+//         // conveyor.tarePosition();
+//         // pros::delay(10);
+//         // }
+
+// //     }
+        
+//     else if(state == 2){
+//         conveyor.moveVelocity(0);
+//     }
+// }
+
 
 
 
