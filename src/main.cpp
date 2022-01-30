@@ -1,12 +1,12 @@
 #include "main.h"
 bool taskStarted = false;
 bool debugEnabled = false;
-bool skillsEnabled = true;
-bool testAuton = false;
+bool skillsEnabled = false;
+bool testAuton = true;
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
- *
+ 
  * All other competition modes are blocked by initialize; it is recommended
  * to keep execution time for this mode under a few seconds.
  */
