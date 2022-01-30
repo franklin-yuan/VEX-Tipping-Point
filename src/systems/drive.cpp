@@ -59,7 +59,7 @@ double constrainAngle(double angle)
     return atan2(sin(angle*PI/180),cos(angle*PI/180))*180/PI;
 }
 
-void gyroTurn(double targetAngle, double kP, double kD, double kI, double max, double min, int timeout = 0){
+void gyroTurn(double targetAngle, double kP, double kD, double kI, double max, double min, int timeout){
 	uint32_t startTime = pros::millis();
     int targetCounter = 0;
     double derivative;
@@ -105,7 +105,7 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI, double max, d
         lastDerivative = derivative;
         pros::lcd::print(0,"error:%.5f",constrainedError);
         pros::lcd::print(1,"kD:%.5f",constrainedError*kP);
-        std::cout << (constrainedError*kP/360)+((derivative)/360*kD)+(integral*kI)/maxError/360 << std::endl;
+        //std::cout << (constrainedError*kP/360)+((derivative)/360*kD)+(integral*kI)/maxError/360 << std::endl;
         targetCounter = fabs(constrainedError) <= 2.5 ? targetCounter + 1 : 0;
         if(output > max){
             output = max;
@@ -120,7 +120,7 @@ void gyroTurn(double targetAngle, double kP, double kD, double kI, double max, d
 
 
 
-void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2, double maxDistance, double minDistance, bool backwards, int timeout = 0){
+void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2, double maxDistance, double minDistance, bool backwards, int timeout){
 	uint32_t startTime = pros::millis();
     double currentDistance;
 
@@ -180,7 +180,7 @@ void gyroDrive(double targetAngle, double kP1, double cm, double kP2, double kD2
         right.moveVelocity(driveSpeed - gyroSpeed);
         targetCounter = abs(distanceError) < 69 ? targetCounter + 1 : 0;
 
-        std::cout << gyroSpeed <<std::endl;
+        //std::cout << gyroSpeed <<std::endl;
     }
     chassisModel->stop();
 }

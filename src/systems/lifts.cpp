@@ -1,5 +1,4 @@
 #include "main.h"
-extern ringStateMachine ringState;
 Motor tilt(6, false, AbstractMotor::gearset::red, AbstractMotor::encoderUnits::counts);
 Motor lift(10, true, AbstractMotor::gearset::red, AbstractMotor::encoderUnits::counts);
 Motor conveyor(-7);
@@ -51,10 +50,10 @@ void setLift(int state){
 
 void setConveyor(int state){
     if(state == 1){
-        conveyor.moveVelocity(200);
+        isActive = true;
     }
     else if(state == 2){
-        conveyor.moveVelocity(0);
+        isActive = false;
     }
 }
 // void setConveyor(int state){

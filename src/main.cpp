@@ -39,6 +39,7 @@ void disabled() {}
 void competition_initialize() {
 	redCurves();
 	blueCurves();
+
 	chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
 	if(debugEnabled){
 	pros::lcd::initialize();
@@ -64,6 +65,7 @@ void competition_initialize() {
  * from where it left off.
  */
 void autonomous() {
+	pros::Task rings(updateRingState,"ringTask");
 	tilt.setBrakeMode(AbstractMotor::brakeMode::hold);
 	lift.setBrakeMode(AbstractMotor::brakeMode::hold);
 	conveyor.setBrakeMode(AbstractMotor::brakeMode::brake);

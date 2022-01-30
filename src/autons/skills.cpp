@@ -3,12 +3,15 @@
 
 
 void skills(){
+
+    setConveyor(1);
+    /*
     setTilt(3);
     pros::delay(500);
     gyroDrive(0,3,55,1,10,-20,-143,true,4000);
     setTilt(2);
     //picks up blue 
-    pros::delay(500);
+    pros::delay(500);        
     gyroDrive(90,1.65,200,1,10,143,20,false,4000);
     gyroTurn(140,3,3,1,143,7,2000);
     setClaw(false);
@@ -81,6 +84,6 @@ void skills(){
     pros::delay(200);
     setConveyor(1);
     gyroDrive(90,3,50,1,10,143,20,false,2000);
-
+    */
 
 }
