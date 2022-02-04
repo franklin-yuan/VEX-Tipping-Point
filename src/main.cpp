@@ -1,6 +1,6 @@
 #include "main.h"
 bool taskStarted = false;
-bool debugEnabled = false;
+bool debugEnabled = true;
 bool skillsEnabled = false;
 bool testAuton = true;
 
@@ -46,7 +46,6 @@ void competition_initialize() {
 	}else{
 		drawAutonSelector();
 	}
-	pros::lcd::initialize();
 	gyro.reset();
 	while(gyro.is_calibrating()){
 	pros::delay(50);
@@ -81,7 +80,7 @@ void autonomous() {
 
 	}else if(testAuton){
 		//WHATEVER AUTON TO TEST
-		redLeft();
+		redRight();
 	}else{
 		if(autonEnabled){
 			if(redAliance){

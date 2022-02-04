@@ -38,7 +38,6 @@ void updateRingState()
             if (jam == true)
             {
                 conveyor.moveVelocity(-200);
-                pros::delay(1000);
                 // conveyor.moveVelocity(0);
                 // pros::delay(500);
                 // conveyor.moveVelocity(200);
