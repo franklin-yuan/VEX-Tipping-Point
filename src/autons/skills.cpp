@@ -3,9 +3,7 @@
 
 
 void skills(){
-
-    setConveyor(1);
-    /*
+    //run latest github code for skills at scrimmage
     setTilt(3);
     pros::delay(500);
     gyroDrive(0,3,55,1,10,-20,-143,true,4000);
@@ -28,9 +26,9 @@ void skills(){
     pros::delay(200);
     setConveyor(1);
     //starts ring conveyor
-    gyroDrive(130,3,35,1,10,120,20,false,4000);
+    gyroDrive(120,3,45,1,10,120,20,false,4000);
     gyroTurn(90,3.5,3,1,143,7,4000);
-    gyroDrive(90,3,110,0.5,10,70,20,false,2000);
+    gyroDrive(90,1,110,0.5,10,70,20,false,2000);
     setLift(3);
     pros::delay(1000);
     //drops 1st neutral goal
@@ -57,14 +55,12 @@ void skills(){
     setConveyor(1);
     setTilt(3);
     //drops blue alliance goal
-    gyroDrive(-100,3,50,1,1,143,20,false,2000);
+    gyroDrive(-100,3,170,1,1,143,20,false,2000);
     setTilt(1);
-    gyroDrive(-140,2.9,240,0.5,1,90,20,false,7000);
-    gyroTurn(-90,2.7,1,2,143,8,2000);
-    gyroDrive(-90,2.9,80,1,1,143,20,false,3000);
+    gyroDrive(-160,1,240,0.5,1,90,20,false,7000);
+    gyroTurn(-90,2.7,1,2,100,8,2000);
+    gyroDrive(-90,2.9,100,1,1,143,20,false,3000);
     //ring clearing
-    gyroDrive(-90,3,50,1,1,-20,-100,true,4000);
-    gyroDrive(-90,3,50,1,10,143,20,false,5000);
     pros::delay(200);
     setLift(3);
     //red alliance goal
@@ -84,6 +80,6 @@ void skills(){
     pros::delay(200);
     setConveyor(1);
     gyroDrive(90,3,50,1,10,143,20,false,2000);
-    */
+    
 
 }

@@ -1,8 +1,8 @@
 #include "main.h"
 bool taskStarted = false;
 bool debugEnabled = true;
-bool skillsEnabled = false;
-bool testAuton = true;
+bool skillsEnabled = true;
+bool testAuton = false;
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -80,7 +80,7 @@ void autonomous() {
 
 	}else if(testAuton){
 		//WHATEVER AUTON TO TEST
-		redRight();
+		redLeft();
 	}else{
 		if(autonEnabled){
 			if(redAliance){
