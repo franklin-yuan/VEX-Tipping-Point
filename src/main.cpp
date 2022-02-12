@@ -1,8 +1,8 @@
 #include "main.h"
 bool taskStarted = false;
 bool debugEnabled = true;
-bool skillsEnabled = true;
-bool testAuton = false;
+bool skillsEnabled = false;
+bool testAuton = true;
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -11,7 +11,7 @@ bool testAuton = false;
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-	pros::lcd::initialize();
+	//pros::lcd::initialize();
 	chassisModel->setBrakeMode(AbstractMotor::brakeMode::brake);
 	gyro.reset();
 	while(gyro.is_calibrating()){
@@ -121,6 +121,7 @@ void opcontrol() {
 	// gyroDrive(180,0.5,150,0.2,0.1,143);
 	
 	while (true) {
+		isActive = false;
 		tilt.setBrakeMode(AbstractMotor::brakeMode::hold);
 		lift.setBrakeMode(AbstractMotor::brakeMode::hold);
 		conveyor.setBrakeMode(AbstractMotor::brakeMode::brake);

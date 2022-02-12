@@ -56,6 +56,15 @@ void setConveyor(int state){
         isActive = false;
     }
 }
+
+void setSide(int state){
+    if(state == 1){
+        side.moveAbsolute(-1000,100);
+    }
+    else if(state == 2){
+        side.moveAbsolute(0,100);
+    }
+}
 // void setConveyor(int state){
 //     int encoders; //antijam
 //     int lastEncoders;
