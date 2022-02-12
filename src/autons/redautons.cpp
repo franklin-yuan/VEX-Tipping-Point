@@ -111,28 +111,57 @@ void redLeft(){
     setClaw(false);
     gyroDrive(20,3.5,180,1,10,200,20,false);
     setClaw(true);
-    pros::delay(100);
-    gyroDrive(0,3,100,1,10,-20,-200,true);
-    setClaw(false);
-    gyroDrive(-30,5,100,1,20,-20,-200,true);
-    setTilt(3);
-    gyroTurn(-80,4.5,10,1,145,10,2000);
+    pros::delay(300);
     setLift(1);
-    gyroDrive(-80,3,70,1,10,-20,-100,true,2000);
+    gyroDrive(0,3,220,1,10,-20,-200,true);;
+    setTilt(3);
+    gyroTurn(-70,3.5,10,1,145,10,2000);
+    gyroDrive(-70,3,70,1,10,-20,-100,true,2000);
     pros::delay(100);
     setTilt(2);
-    pros::delay(100);
-    gyroDrive(-80,1,20,1,10,100,20,false);
-    gyroTurn(125,4,10,1,100,7,2000);
+    pros::delay(300);
+    gyroDrive(-70,1,100,1,10,100,20,false);
     pros::delay(100);
     setConveyor(1);
     pros::delay(500);
-    gyroDrive(125,1,75,1,10,-20,-50,true);
-    gyroDrive(125,1,75,1,10,50,20,false);
+    gyroDrive(-105,1,90,1,10,-20,-50,true);
+    gyroDrive(-105,1,90,1,10,50,20,false);
     pros::delay(500);
-    setLift(3);
-    gyroDrive(125,1,60,1,10,-20,-50,true);
-    gyroDrive(125,1,60,1,10,50,20,false);
+    gyroDrive(-105,1,90,1,10,-20,-50,true);
+    gyroDrive(-105,1,90,1,10,50,20,false);
+
+
+    //old code --------------------------------------------
+
+    // setClaw(false);
+    // gyroDrive(20,3.5,180,1,10,200,20,false);
+    // setClaw(true);
+    // pros::delay(100);
+    // gyroDrive(0,3,100,1,10,-20,-200,true);
+    // setClaw(false);
+    // gyroDrive(-30,5,100,1,20,-20,-200,true);
+    // setTilt(3);
+    // gyroTurn(-80,4.5,10,1,145,10,2000);
+    // setLift(1);
+    // gyroDrive(-80,3,70,1,10,-20,-100,true,2000);
+    // pros::delay(100);
+    // setTilt(2);
+    // pros::delay(100);
+    // gyroDrive(-80,1,20,1,10,100,20,false);
+    // gyroTurn(125,4,10,1,100,7,2000);
+    // pros::delay(100);
+    // setConveyor(1);
+    // pros::delay(500);
+    // gyroDrive(125,1,75,1,10,-20,-50,true);
+    // gyroDrive(125,1,75,1,10,50,20,false);
+    // pros::delay(500);
+    // setLift(3);
+    // gyroDrive(125,1,60,1,10,-20,-50,true);
+    // gyroDrive(125,1,60,1,10,50,20,false);
+
+
+
+
     // pros::delay(500);
     // gyroDrive(-90,3,50,1,10,-20,-100,true);
     // setTilt(2);
