@@ -40,10 +40,10 @@ void clawControl(){
         latch1=false;
     }
     if(toggle1){
-        claw.set_value(true);
+        claw.set_value(false);
     }
     else{
-        claw.set_value(false);
+        claw.set_value(true);
     }
 }
 
