@@ -1,8 +1,10 @@
 #include "main.h"
 bool taskStarted = false;
-bool debugEnabled = true;
+bool debugEnabled = false;
 bool skillsEnabled = false;
-bool testAuton = true;
+bool testAuton = false;
+
+bool opStarted = false;
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -85,15 +87,25 @@ void autonomous() {
 		if(autonEnabled){
 			if(redAliance){
 				if(rightSide){
-					redRight();
+					if(trash){
+						redRightUpdated();
+					}
+					else{
+						redRight();
+					}
 				}else{
 					redLeft();
 				}
 			}else{
 				if(rightSide){
-					blueRight();
+					if(trash){
+						redRightUpdated();
+					}
+					else{
+						redRight();
+					}
 				}else{
-					blueLeft();
+					redLeft();
 				}
 			}
 		}
@@ -119,7 +131,7 @@ void opcontrol() {
 	// gyroTurn(180,5,20,0.1);
 	// //gyroTurn(90,4.5,20,2);
 	// gyroDrive(180,0.5,150,0.2,0.1,143);
-	
+	opStarted = true;
 	while (true) {
 		isActive = false;
 		tilt.setBrakeMode(AbstractMotor::brakeMode::hold);

@@ -8,10 +8,9 @@ lv_obj_t *btnRightSide = lv_btn_create(lv_scr_act(), NULL);
 lv_obj_t *cont = lv_cont_create(lv_scr_act(), NULL);
 lv_obj_t *cb = lv_cb_create(cont, NULL);
 bool autonEnabled = true;
-bool ring = false;
+bool trash = true;
 bool redAliance = true;
 bool rightSide = false;
-
 static lv_res_t autonAliance(lv_obj_t *btn)
 {
     uint8_t id = lv_obj_get_free_num(btn);
@@ -57,7 +56,7 @@ static lv_res_t enableAuton(lv_obj_t *cb)
 
 static lv_res_t enableDoubleGoal(lv_obj_t *cb)
 {
-    ring = lv_cb_is_checked(cb);
+    trash = lv_cb_is_checked(cb);
     printf("%s state: %d\n", lv_cb_get_text(cb), lv_cb_is_checked(cb));
     return LV_RES_OK;
 }
@@ -121,7 +120,7 @@ void drawAutonSelector()
     lv_obj_align(label, NULL, LV_ALIGN_IN_RIGHT_MID, -20, -60);
 
     label = lv_label_create(lv_scr_act(), NULL);
-    lv_label_set_text(label, "Ring");
+    lv_label_set_text(label, "Trash");
     lv_obj_align(label, NULL, LV_ALIGN_IN_RIGHT_MID, -23, 30);
 
     /********************************************

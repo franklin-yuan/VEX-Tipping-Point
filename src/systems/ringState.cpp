@@ -8,7 +8,7 @@ void updateRingState()
     int check;
     int targetCounter;
     bool jam = false;
-    while (true)
+    while (!opStarted)
     {
         if (!isActive)
         {

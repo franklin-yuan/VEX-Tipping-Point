@@ -3,6 +3,6 @@
 
 extern void drawAutonSelector();
 extern bool autonEnabled;
-extern bool ring;
+extern bool trash;
 extern bool redAliance;
 extern bool rightSide;
