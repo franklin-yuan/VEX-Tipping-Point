@@ -24,7 +24,7 @@ void setTilt(int state){
     }
 
     else if(state == 3){
-        tilt.moveAbsolute(-1080,50);
+        tilt.moveAbsolute(-1100,50);
     }
 
     else{
@@ -55,6 +55,7 @@ void setConveyor(int state){
     else if(state == 2){
         isActive = false;
     }
+    
 }
 
 void setSide(int state){

@@ -19,8 +19,8 @@ void redRightUpdated(){
     setWings(false);
     gyroTurn(30,2,5,0.1,143,5,2000);
     setClaw(false); 
-    gyroDrive(20,1.5,60,0.8,10,143,20,false,2000);
-    pros::delay(200);
+    gyroDrive(20,1.5,65,0.8,10,100,20,false,2000);
+    pros::delay(500);
     setClaw(true); 
     pros::delay(100);
     setLift(3);
@@ -34,7 +34,9 @@ void redRightUpdated(){
     gyroDrive(120,1.5,150,0.8,10,143,20,false,2000);
     gyroTurn(180,3,5,0.1,143,5,3000);
     setSide(1);
+    pros::delay(400);
     gyroDrive(180,1.5,30,0.8,10,143,20,false,2000);
+    setSide(2);
 
 
 
@@ -148,7 +150,7 @@ void redLeft(){
     setClaw(true);
     pros::delay(300);
     setLift(1);
-    gyroDrive(0,3,220,1,10,-20,-200,true);;
+    gyroDrive(0,3,220,0.5,10,-20,-200,true);;
     setTilt(3);
     gyroTurn(-70,3.5,10,1,145,10,2000);
     gyroDrive(-70,3,70,1,10,-20,-100,true,2000);

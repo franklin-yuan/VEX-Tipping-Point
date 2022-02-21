@@ -7,6 +7,7 @@ void updateRingState()
     int lastEncoders;
     int check;
     int targetCounter;
+    int counter;
     bool jam = false;
     while (!opStarted)
     {
@@ -16,7 +17,12 @@ void updateRingState()
         }
         else
         {
-            
+            counter += 1;
+            if (counter == 1){
+                pros::delay(10);
+                }
+            else{
+            counter = 0;
             encoders = abs(conveyor.getPosition());
             check = encoders - lastEncoders;
             check = abs(check);
@@ -38,6 +44,7 @@ void updateRingState()
             if (jam == true)
             {
                 conveyor.moveVelocity(-200);
+                pros::delay(500);
                 // conveyor.moveVelocity(0);
                 // pros::delay(500);
                 // conveyor.moveVelocity(200);
@@ -47,6 +54,7 @@ void updateRingState()
             else if (jam == false)
             {
                 conveyor.moveVelocity(200);
+            }
             }
         }
     }

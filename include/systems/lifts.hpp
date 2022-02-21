@@ -1,6 +1,7 @@
 #pragma once
 #include "main.h"
 
+extern bool reverse;
 extern void tiltControl();
 extern void conveyorControl();
 extern void liftControl();
