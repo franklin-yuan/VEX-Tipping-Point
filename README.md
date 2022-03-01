@@ -1,7 +1,7 @@
 # VEX-Tipping-Point
 VEX-Tipping-Point Code
 
-Controls: Arcade drive, 280rpm brake mode
+Controls: Arcade drive, 280rpm, brake mode
 L1 = 4 bar up
 L2 = 4 bar down
 R1 = tilt up
@@ -15,4 +15,6 @@ A = conveyor toggle
 Y = conveyor down (hold) for jam clearing
 B = toggle reverse front direction
 
-BUILT WITH PROS LIB
+Made with PROS using OKAPILib
+
+Archived 1/3/2022
